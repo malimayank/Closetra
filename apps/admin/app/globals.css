@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+@import '@veloura/ui/src/tokens/theme.css';
+
+html,
+body {
+  background: var(--veloura-bg);
+  color: var(--veloura-foreground);
+}

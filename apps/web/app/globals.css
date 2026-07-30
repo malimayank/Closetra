@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+@import '@veloura/ui/src/tokens/theme.css';
+
+* {
+  border-color: var(--veloura-border);
+}
+
+html,
+body {
+  background: var(--veloura-bg);
+  color: var(--veloura-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--veloura-focus);
+  outline-offset: 2px;
+}

@@ -1,0 +1,80 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: veloura
+      POSTGRES_USER: veloura
+      POSTGRES_PASSWORD: veloura
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+
+  api:
+    build:
+      context: ..
+      dockerfile: services/api/Dockerfile
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      DATABASE_URL: ******postgres:5432/veloura
+      REDIS_URL: redis://redis:6379
+      JWT_ACCESS_SECRET: supersecureaccesssecretthatmustbechanged12345
+      JWT_REFRESH_SECRET: supersecurerefreshsecretthatmustbechanged12345
+      CORS_ALLOWLIST: http://localhost:3000,http://localhost:3001
+      APP_BASE_URL: http://localhost:3000
+    depends_on:
+      - postgres
+      - redis
+    ports:
+      - '4000:4000'
+
+  ai-worker:
+    build:
+      context: ..
+      dockerfile: services/ai-worker/Dockerfile
+    environment:
+      NODE_ENV: development
+      REDIS_URL: redis://redis:6379
+      WORKER_CONCURRENCY: 5
+    depends_on:
+      - redis
+
+  web:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_VELOURA_API_URL: http://localhost:4000
+    depends_on:
+      - api
+    ports:
+      - '3000:3000'
+
+  admin:
+    build:
+      context: ..
+      dockerfile: apps/admin/Dockerfile
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_VELOURA_API_URL: http://localhost:4000
+    depends_on:
+      - api
+    ports:
+      - '3001:3001'
+
+volumes:
+  postgres_data:
+  redis_data:

@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@veloura/ui/*": ["packages/ui/src/*"],
+      "@veloura/types/*": ["packages/types/src/*"],
+      "@veloura/utils/*": ["packages/utils/src/*"],
+      "@veloura/config/*": ["packages/config/*"]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+# Environment Variables
+
+## Core
+
+- `NODE_ENV` - runtime mode.
+
+## Frontend
+
+- `NEXT_PUBLIC_VELOURA_API_URL` - base URL to API.
+- `NEXT_PUBLIC_VELOURA_SENTRY_DSN` - optional Sentry DSN.
+- `NEXT_PUBLIC_VELOURA_POSTHOG_KEY` - optional PostHog API key.
+- `NEXT_PUBLIC_VELOURA_POSTHOG_HOST` - optional PostHog host.
+
+## API
+
+- `PORT`
+- `DATABASE_URL`
+- `REDIS_URL`
+- `JWT_ACCESS_SECRET`
+- `JWT_REFRESH_SECRET`
+- `JWT_ACCESS_TTL`
+- `JWT_REFRESH_TTL`
+- `CORS_ALLOWLIST`
+- `COOKIE_DOMAIN`
+- `APP_BASE_URL`
+
+## Seed
+
+- `VELOURA_SEED_ADMIN_EMAIL`
+- `VELOURA_SEED_ADMIN_PASSWORD`
