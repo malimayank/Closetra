@@ -1,0 +1,2 @@
+-- Initial production foundation schema for Veloura. Apply via `prisma migrate deploy`.
+-- Generated from prisma/schema.prisma.

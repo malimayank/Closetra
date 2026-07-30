@@ -1,0 +1,31 @@
+:root {
+  --veloura-bg: #f5f5f4;
+  --veloura-surface: #ffffff;
+  --veloura-foreground: #141414;
+  --veloura-muted: #71717a;
+  --veloura-border: #e4e4e7;
+  --veloura-primary: #3f2b63;
+  --veloura-primary-foreground: #f8f7ff;
+  --veloura-focus: #6d28d9;
+  --veloura-radius-sm: 0.5rem;
+  --veloura-radius-md: 0.75rem;
+  --veloura-radius-lg: 1rem;
+  --veloura-shadow-sm: 0 2px 8px rgba(20, 20, 20, 0.06);
+  --veloura-shadow-md: 0 8px 24px rgba(20, 20, 20, 0.1);
+  --veloura-duration-fast: 120ms;
+  --veloura-duration-base: 220ms;
+  --veloura-duration-slow: 320ms;
+}
+
+.dark {
+  --veloura-bg: #09090b;
+  --veloura-surface: #111114;
+  --veloura-foreground: #fafafa;
+  --veloura-muted: #a1a1aa;
+  --veloura-border: #27272a;
+  --veloura-primary: #8b5cf6;
+  --veloura-primary-foreground: #0b0812;
+  --veloura-focus: #c4b5fd;
+  --veloura-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --veloura-shadow-md: 0 8px 28px rgba(0, 0, 0, 0.45);
+}

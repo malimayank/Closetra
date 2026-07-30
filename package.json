@@ -1,0 +1,37 @@
+{
+  "name": "veloura",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Veloura monorepo - AI-Powered Digital Wardrobe & Personal Stylist",
+  "packageManager": "pnpm@9.12.3",
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky",
+    "db:generate": "pnpm --filter @veloura/prisma prisma generate",
+    "db:migrate": "pnpm --filter @veloura/prisma prisma migrate deploy",
+    "db:seed": "pnpm --filter @veloura/prisma prisma db seed"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.5.0",
+    "@commitlint/config-conventional": "^19.5.0",
+    "husky": "^9.1.6",
+    "lint-staged": "^15.2.10",
+    "prettier": "^3.3.3",
+    "turbo": "^2.0.14",
+    "typescript": "^5.6.3"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,json,md,yml,yaml,css}": [
+      "prettier --write"
+    ]
+  }
+}
